@@ -50,6 +50,9 @@ public class CaseEntity {
     @Column(name = "status")
     private CaseStatus caseStatus;
 
+    @Column(name = "is_deleted")
+    private Boolean isDeleted;
+
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

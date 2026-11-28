@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS
         "alias" VARCHAR NULL,
         "description" TEXT NULL,
         "status" VARCHAR(10) NULL,
+        "is_deleted" BOOLEAN DEFAULT FALSE ,
         "created_at" TIMESTAMP NOT NULL,
         "updated_at" TIMESTAMP NULL,
         CONSTRAINT case_pkey PRIMARY KEY ("case_id"),
