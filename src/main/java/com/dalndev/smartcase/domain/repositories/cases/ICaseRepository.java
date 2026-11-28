@@ -8,9 +8,9 @@ import java.util.ArrayList;
  * @author Dalndev
  *
  * @description
- * Definición/Contrato de implementación de los metodos de interacción con
- * la información definida en el dominio para la entidad caso (Case). Permite
- * establecer los métodos de transformación para los casos.
+ * Definición/Contrato para implementación de metodos de interacción con
+ * la información/entidades definidas en el dominio, especificamente para la entidad
+ * caso (Case).
  *
  * */
 public interface ICaseRepository {
@@ -26,6 +26,7 @@ public interface ICaseRepository {
     Case findById(String id);
 
     /**
+     *
      * Metodo para registrar un caso en el sistema.
      * */
     Case createCase(Case payload);
@@ -39,5 +40,5 @@ public interface ICaseRepository {
     /**
      * Metodo para eliminar un caso del sistema, especificando el ID asociado al mismo.
      * */
-    Case deleteById(String id);
+    Case softDeleteById(String id);
 }
