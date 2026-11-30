@@ -1,4 +1,4 @@
-package com.dalndev.smartcase.infrastructure.persistence.jpa.entities;
+package com.dalndev.smartcase.infrastructure.persistence.jpa.cases.entities;
 
 import com.dalndev.smartcase.domain.entities.cases.CaseStatus;
 import jakarta.persistence.*;

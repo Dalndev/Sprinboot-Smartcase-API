@@ -3,6 +3,8 @@ package com.dalndev.smartcase.domain.repositories.cases;
 import com.dalndev.smartcase.domain.entities.cases.Case;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 /**
  * @author Dalndev
@@ -18,12 +20,12 @@ public interface ICaseRepository {
     /**
      * Metodo para recuperar todos los casos registrados en el sistema.
      * */
-    ArrayList<Case> findAll();
+    List<Case> findAll();
 
     /**
      * Metodo para recuperar un caso especificando el ID asociado al mismo.
      * */
-    Case findById(String id);
+    Optional<Case> findById(String id);
 
     /**
      *
@@ -41,4 +43,9 @@ public interface ICaseRepository {
      * Metodo para eliminar un caso del sistema, especificando el ID asociado al mismo.
      * */
     Case softDeleteById(String id);
+
+    /**
+     * Metodo para validar la existencia de un caso en el sistema.
+     * */
+    Boolean existsCaseById(String id);
 }

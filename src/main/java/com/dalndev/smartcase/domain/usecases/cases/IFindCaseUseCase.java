@@ -1,9 +1,11 @@
 package com.dalndev.smartcase.domain.usecases.cases;
 
-import com.dalndev.smartcase.infrastructure.rest.controller.cases.dto.response.CaseResponseDto;
+import com.dalndev.smartcase.domain.entities.cases.Case;
+
+import java.util.Optional;
 
 public interface IFindCaseUseCase {
 
-    CaseResponseDto findCaseById(String id);
+    Case findCaseById(String id);
 
 }

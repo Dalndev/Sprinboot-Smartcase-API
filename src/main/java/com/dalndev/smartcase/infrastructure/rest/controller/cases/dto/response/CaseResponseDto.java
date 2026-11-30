@@ -1,9 +1,11 @@
 package com.dalndev.smartcase.infrastructure.rest.controller.cases.dto.response;
 
-import lombok.Builder;
-import lombok.Data;
+import lombok.*;
 
-@Data
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 @Builder
 public class CaseResponseDto {
     private String id;

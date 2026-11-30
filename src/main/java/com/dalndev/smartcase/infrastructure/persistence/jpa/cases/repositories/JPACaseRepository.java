@@ -1,6 +1,7 @@
-package com.dalndev.smartcase.infrastructure.persistence.jpa.repositories;
+package com.dalndev.smartcase.infrastructure.persistence.jpa.cases.repositories;
 
-import com.dalndev.smartcase.infrastructure.persistence.jpa.entities.CaseEntity;
+import com.dalndev.smartcase.infrastructure.persistence.jpa.cases.entities.CaseEntity;
+import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
@@ -20,5 +21,5 @@ public interface JPACaseRepository extends JpaRepository<CaseEntity, String> {
      * @see <a href="https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html#jpa.query-methods.named-queries"></a>
      * @return boolean
      * */
-    boolean existsById(String id);
+    boolean existsById(@NonNull String id);
 }

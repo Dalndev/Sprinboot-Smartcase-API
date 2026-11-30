@@ -8,6 +8,7 @@ import java.util.Optional;
 public interface ISaveCaseUseCase {
 
     CaseResponseDto save(CaseRequestDto payload);
-    CaseResponseDto save(Optional<String> id, CaseRequestDto payload);
+
+    CaseResponseDto save(String id, CaseRequestDto payload);
 
 }
