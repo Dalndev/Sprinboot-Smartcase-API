@@ -26,7 +26,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "case")
+@Table(name = "cases")
 public class CaseEntity {
 
     @Id

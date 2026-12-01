@@ -1,11 +1,13 @@
 package com.dalndev.smartcase.infrastructure.rest.controller.cases;
 
+import com.dalndev.smartcase.domain.entities.cases.Case;
 import com.dalndev.smartcase.domain.usecases.cases.IDeleteCaseUseCase;
 import com.dalndev.smartcase.domain.usecases.cases.IFindCaseUseCase;
 import com.dalndev.smartcase.domain.usecases.cases.ISaveCaseUseCase;
 import com.dalndev.smartcase.infrastructure.rest.controller.cases.dto.request.CaseRequestDto;
 import com.dalndev.smartcase.infrastructure.rest.controller.cases.dto.response.CaseResponseDto;
 import com.dalndev.smartcase.infrastructure.rest.controller.cases.mapper.CaseDtoMapper;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -16,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping(value = "/cases", consumes = MediaType.APPLICATION_JSON_VALUE)
+@RequestMapping(value = "/cases")
 public class CaseController {
 
     private final CaseDtoMapper mapper;
@@ -31,26 +33,32 @@ public class CaseController {
             @PathVariable String id
     ) {
         return ResponseEntity.ok(
-                mapper.toDto(findCaseUseCase.findCaseById(id))
+                mapper.toDto(findCaseUseCase.findById(id))
         );
     }
 
-    @PostMapping()
-    @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
     public ResponseEntity<CaseResponseDto> saveCase(
-            @Validated @RequestBody CaseRequestDto caseDto
+            @Valid @RequestBody CaseRequestDto caseDto
     ) {
-        return new ResponseEntity<>(saveCaseUseCase.save(caseDto), HttpStatus.CREATED);
+        Case caseDomain = mapper.toDomain(caseDto);
+        Case caseSaved = saveCaseUseCase.save(caseDomain);
+
+        return new ResponseEntity<>(mapper.toDto(caseSaved), HttpStatus.CREATED);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.OK)
     public ResponseEntity<CaseResponseDto> updateCase(
             @PathVariable String id,
             @Validated @RequestBody CaseRequestDto caseDto
     ) {
-        return new ResponseEntity<>(saveCaseUseCase.save(id, caseDto), HttpStatus.OK);
+        Case caseDomain = mapper.toDomain(caseDto);
+        Case caseSaved = saveCaseUseCase.save(id, caseDomain);
+
+        return new ResponseEntity<>(mapper.toDto(caseSaved), HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}")
@@ -58,6 +66,8 @@ public class CaseController {
     public ResponseEntity<CaseResponseDto> removeCase(
             @PathVariable String id
     ) {
-        return new ResponseEntity<>(deleteCaseUseCase.removeCase(id), HttpStatus.OK);
+        Case deleted = deleteCaseUseCase.remove(id);
+
+        return new ResponseEntity<>(mapper.toDto(deleted), HttpStatus.OK);
     }
 }

@@ -1,13 +1,12 @@
 package com.dalndev.smartcase.application.usecases.cases;
 
+import com.dalndev.smartcase.domain.entities.cases.Case;
+import com.dalndev.smartcase.domain.exceptions.cases.CaseAlreadyExistsException;
+import com.dalndev.smartcase.domain.exceptions.cases.CaseNotFoundException;
 import com.dalndev.smartcase.domain.repositories.cases.ICaseRepository;
 import com.dalndev.smartcase.domain.usecases.cases.ISaveCaseUseCase;
-import com.dalndev.smartcase.infrastructure.rest.controller.cases.dto.request.CaseRequestDto;
-import com.dalndev.smartcase.infrastructure.rest.controller.cases.dto.response.CaseResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -15,12 +14,24 @@ public class SaveCaseUseCase implements ISaveCaseUseCase {
     private final ICaseRepository caseRepository;
 
     @Override
-    public CaseResponseDto save(CaseRequestDto payload) {
-        return null;
+    public Case save(Case payload) {
+        return caseRepository.save(payload);
     }
 
     @Override
-    public CaseResponseDto save(String id, CaseRequestDto payload) {
-        return null;
+    public Case save(String id, Case payload) {
+        Boolean exists = caseRepository.existsById(id);
+
+        if (!exists)
+            throw new CaseNotFoundException(id);
+
+        Integer caseNumber = payload.getCaseNumber();
+        Boolean existsByCaseNumber = caseRepository.existsByCaseNumber(caseNumber);
+
+        if (existsByCaseNumber)
+            throw new CaseAlreadyExistsException(caseNumber);
+
+
+        return  caseRepository.update(id, payload);
     }
 }

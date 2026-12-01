@@ -1,14 +1,11 @@
 package com.dalndev.smartcase.domain.usecases.cases;
 
-import com.dalndev.smartcase.infrastructure.rest.controller.cases.dto.request.CaseRequestDto;
-import com.dalndev.smartcase.infrastructure.rest.controller.cases.dto.response.CaseResponseDto;
-
-import java.util.Optional;
+import com.dalndev.smartcase.domain.entities.cases.Case;
 
 public interface ISaveCaseUseCase {
 
-    CaseResponseDto save(CaseRequestDto payload);
+    Case save(Case payload);
 
-    CaseResponseDto save(String id, CaseRequestDto payload);
+    Case save(String id, Case payload);
 
 }

@@ -22,4 +22,6 @@ public interface JPACaseRepository extends JpaRepository<CaseEntity, String> {
      * @return boolean
      * */
     boolean existsById(@NonNull String id);
+
+    boolean existsByCaseNumber(Integer caseNumber);
 }

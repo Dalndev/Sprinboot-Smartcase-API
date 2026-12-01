@@ -1,7 +1,7 @@
 -- @description
 -- Sentencia DDL para la definición de la tabla de registro de casos (Cases).
 
-CREATE TABLE IF NOT EXISTS "case"(
+CREATE TABLE IF NOT EXISTS "cases"(
         "case_id" VARCHAR NOT NULL,
         "case_number" INTEGER NULL,
         "title" VARCHAR NULL,
@@ -15,3 +15,8 @@ CREATE TABLE IF NOT EXISTS "case"(
         CONSTRAINT case_unique_check UNIQUE ("case_id"),
         CONSTRAINT case_status_check CHECK (status IN ('ACTIVE', 'PENDING', 'CLOSED'))
     );
+
+CREATE TABLE IF NOT EXISTS "complaints"(
+    "complaint_id" VARCHAR NOT NULL,
+    ""
+);

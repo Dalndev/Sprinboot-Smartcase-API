@@ -20,7 +20,7 @@ public interface ICaseRepository {
     /**
      * Metodo para recuperar todos los casos registrados en el sistema.
      * */
-    List<Case> findAll();
+    ArrayList<Case> findAll();
 
     /**
      * Metodo para recuperar un caso especificando el ID asociado al mismo.
@@ -31,21 +31,25 @@ public interface ICaseRepository {
      *
      * Metodo para registrar un caso en el sistema.
      * */
-    Case createCase(Case payload);
+    Case save(Case payload);
 
     /**
      * Metodo para actualizar un caso en el sistema, especificando el ID asociado
      * al mismo a modo de filtro.
      * */
-    Case updateCase(String id, Case payload);
+    Case update(String id, Case payload);
 
     /**
      * Metodo para eliminar un caso del sistema, especificando el ID asociado al mismo.
      * */
-    Case softDeleteById(String id);
+    Case softDelete(String id);
+
+    Case remove(String id);
 
     /**
      * Metodo para validar la existencia de un caso en el sistema.
      * */
-    Boolean existsCaseById(String id);
+    Boolean existsById(String id);
+
+    Boolean existsByCaseNumber(Integer caseNumber);
 }

@@ -7,14 +7,12 @@ import com.dalndev.smartcase.domain.usecases.cases.IFindCaseUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @RequiredArgsConstructor
 public class FindCaseUseCase implements IFindCaseUseCase {
     private final ICaseRepository caseRepository;
 
-    public Case findCaseById(String id) {
+    public Case findById(String id) {
         return caseRepository
                 .findById(id)
                 .orElseThrow(() -> new CaseNotFoundException(id));
