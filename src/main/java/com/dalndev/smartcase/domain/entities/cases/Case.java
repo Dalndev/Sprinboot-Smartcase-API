@@ -1,8 +1,11 @@
 package com.dalndev.smartcase.domain.entities.cases;
 
+import com.dalndev.smartcase.domain.entities.complaint.ComplaintComment;
+import com.dalndev.smartcase.domain.entities.complaint.ComplaintDocument;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 /**
  * @author Dalndev
@@ -22,39 +25,21 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class Case {
 
-    /**
-     * Identificador unico, generado y asociado al Caso.
-     * */
     private String id;
 
-    /**
-     * Identificador interno definido en el Caso.
-     * */
     private Integer caseNumber;
 
-    /**
-     * Alias personalizado definido por el usuario.
-     * */
-    private String alias;
+    private String title;
 
-    /**
-     * Descripción asociado al caso.
-     * */
     private String description;
 
-    /**
-     * Estado asociado al caso, define en que etapa del ciclo de vida
-     * del caso se encuentra el caso.
-     * */
     private CaseStatus caseStatus;
 
-    /**
-     * Fecha & Hora en el cual el caso fue creado. Utilizado para auditoria.
-     * */
     private LocalDateTime createdAt;
 
-    /**
-     * Fecha & Hora en el cual el caso fue actualizado. Utilizado para auditoria.
-     * */
     private LocalDateTime updatedAt;
+
+    private Set<ComplaintComment> comments;
+
+    private Set<ComplaintDocument> documents;
 }

@@ -40,18 +40,8 @@ public class CaseEntity {
     @Column(name = "title")
     private String title;
 
-    @Column(name = "alias")
-    private String alias;
-
     @Column(name = "description")
     private String description;
-
-    @Enumerated(EnumType.STRING)
-    @Column(name = "status")
-    private CaseStatus caseStatus;
-
-    @Column(name = "is_deleted")
-    private Boolean isDeleted;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

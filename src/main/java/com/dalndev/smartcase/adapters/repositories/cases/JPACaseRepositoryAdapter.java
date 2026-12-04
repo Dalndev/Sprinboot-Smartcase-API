@@ -68,8 +68,6 @@ public class JPACaseRepositoryAdapter implements ICaseRepository {
                 .findById(id)
                 .orElseThrow(() -> new CaseNotFoundException(id));
 
-        caseEntity.setIsDeleted(true);
-
         CaseEntity caseUpdated = jpaCaseRepository
                 .save(caseEntity);
 

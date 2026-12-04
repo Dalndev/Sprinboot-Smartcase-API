@@ -1,0 +1,7 @@
+{
+  "name": "Java 21 & PostgreSQL",
+  "dockerComposeFile": "docker-compose.yaml",
+  "service": "smartcase",
+  "workspaceFolder": "/workspaces",
+  "forwardPorts": [5432, 3000]
+}

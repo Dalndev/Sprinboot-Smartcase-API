@@ -1,0 +1,22 @@
+services:
+  smartcase:
+    image: mcr.microsoft.com/devcontainers/java:1-21-bookworm # Or your preferred base image
+    volumes:
+      - ..:/workspaces
+    command: sleep infinity
+    network_mode: service:db # Shares network so app can reach Postgres on localhost
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "@adm1n"
+      POSTGRES_DB: smartcase
+    ports:
+      - "5432:5432"
+
+volumes:
+  pg-data:
